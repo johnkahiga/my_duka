@@ -4,14 +4,15 @@ conn=psycopg2.connect(host='localhost',port=5432,user='postgres',password='1234'
 
 cur=conn.cursor()
 
-cur.execute('Select * from products')
-products_data=cur.fetchall()
-print(products_data)
+def get_products():
+    cur.execute('Select * from products')
+    products_data=cur.fetchall()
+    return products_data
 
-cur.execute('select * from sales')
-
-sales_data=cur.fetchall()
-print(sales_data)
+def get_sales():
+    cur.execute('select * from sales')
+    sales_data=cur.fetchall()
+    return sales_data
 
 # cur.execute("insert into products(name,buying_price,selling_price)values('socks',600,900)")
 # conn.commit()
@@ -27,8 +28,8 @@ product2=('shoes',1000,2000)
 
 # insert_products(product1)
 # insert_products(product2)
-
-print(products_data)
+products_data1=get_products()
+print(products_data1)
 
 def insert_products2(values):
     cur.execute("insert into products(name,buying_price,selling_price)values(%s,%s,%s)",values)
@@ -36,5 +37,66 @@ def insert_products2(values):
 
 product3=('laptop',48000,55000)
 insert_products2(product3)
+products_data2=get_products()
+print(products_data2)
 
-print(products_data)
+def get_stock():
+    cur.execute('select * from stock')
+    stock_data=cur.fetchall()
+    return stock_data
+
+def insert_stock(values):
+    cur.execute("insert into products(pid,stock_quantity)values(%s,%s)",values)
+    conn.commit()
+    
+
+def insert_sales(values):
+    cur.execute("insert into products(pid,quantity)values(%s,%s)",values)
+    conn.commit()
+
+def sales_per_day():
+    cur.execute("""
+                SELECT created_at::date AS sale_date, SUM(sales.quantity* products.selling_price) AS total_sales_per_day FROM
+                 sales JOIN products ON sales.pid = products.id GROUP 
+                BY 1 ORDER BY 1 DESC; GROUP BY 1 ORDER BY 1 DESC;
+    """  )
+    conn.commit()
+    sales_daily=cur.fetchall()
+    return sales_daily
+
+def profit_per_day():
+    cur.execute("""
+            SELECT  created_at::date AS profit_per_day, SUM(sales.quantity * (products.selling_price - products.buying_price)) AS 
+            total_profit FROM
+            sales JOIN products ON sales.pid = products.id GROUP BY 1 ORDER BY 1 DESC;
+
+    """)
+    conn.commit()
+    daily_profit=cur.fetchall()
+    return daily_profit
+
+def sales_per_product():
+    cur.execute("""
+            SELECT  name, SUM(quantity) AS total_sales_per_product FROM products
+             JOIN sales ON products.id = sales.pid GROUP BY 1 ORDER BY 1 DESC;
+
+    """)
+    conn.commit()
+    product_sales=cur.fetchall()
+    return product_sales
+
+def profit_per_product():
+    cur.execute("""
+            SELECT  name, SUM(sales.quantity * (products.selling_price - products.buying_price)) AS total_profit_per_product FROM 
+            products JOIN sales ON products.id = sales.pid GROUP BY 1 ORDER BY 1 DESC;
+
+    """)
+    conn.commit()
+    product_profit=cur.fetchall()
+    return product_profit
+
+
+
+
+
+    

@@ -10,4 +10,17 @@ SELECT  name, SUM(quantity) AS total_sales_per_product FROM products JOIN sales 
 profit_per_product
 SELECT  name, SUM(sales.quantity * (products.selling_price - products.buying_price)) AS total_profit_per_product FROM products JOIN sales ON products.id = sales.pid GROUP BY 1 ORDER BY 1 DESC;
 
+class horse:
+    identity:horse
+    state:name,age,breed,can_race
+    behavior:run,eat,
 
+class student:
+    identity:student
+    state:name,student_no,course,age
+    behaviour:learn,sleep,eat
+
+class car:
+    identity:car
+    state:no_plate,model,type,colour
+    behaviour:transports

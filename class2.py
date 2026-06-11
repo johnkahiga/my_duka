@@ -1,5 +1,10 @@
+from datetime import date
+today = date.today()
+
+
+
 class BankAccount:
-    def __init__(self,account_number,owner_name,balance,date_opened):
+    def __init__(self,account_number,owner_name,balance,date_opened=today):
         self.account_number=account_number
         self.owner_name=owner_name
         self.balance=balance
@@ -24,7 +29,7 @@ class BankAccount:
         print(f'Current balance {self.balance}')
 
     def display_info(self):
-        print('Account informatio')
+        print('Account information')
         print(f'owner Name: {self.owner_name} Account Number: {self.account_number}  Current Balance: {self.balance} Date opened: {self.date_opened}')
         print('---------------------')
     
@@ -34,14 +39,15 @@ class BankAccount:
                     print(f"Returning remaining balance of {self.balance} to {self.owner_name}.")
                     self.balance = 0.0
                 
-                self.is_active = False
-                print("Account closed successfully.")
+                    self.is_active = False
+                    print("Account closed successfully.")
+                else:
+                    print("Account closed successfully.")
         else:
-            print("Account closed successfully.")
-       
+            print("Account is already closed.")
 
 
-account1=BankAccount(1124,'John Kahiga',5000,'2025-06-21')
+account1=BankAccount(1124,'John Kahiga',5000)
 account1.display_info()
 account1.deposit(400)
 account1.withdraw(600)
@@ -50,7 +56,7 @@ account1.close_account()
 account1.deposit(50)
 
 
-account2=BankAccount(1134,'Ester Njeri',40000,'2026-01-12')
+account2=BankAccount(1134,'Ester Njeri',40000)
 account2.display_info()
 account2.deposit(4000)
 account2.withdraw(6050)
