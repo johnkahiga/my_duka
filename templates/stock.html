@@ -1,9 +1,53 @@
 {% extends 'base.html' %}
-{% block title %} Stock {% endblock %}
+{% block title %} Products {% endblock %}
 {% block content %}
 
 <div>
     <p>This is Stock page</p>
+    <div>
+        <form action="/add_stock" method="post">
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">Product ID</label>
+                <input type="text" name="p_pid" class="form-control" id="exampleInputEmail1"
+                    aria-describedby="emailHelp">
+
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">Stock Quantity</label>
+                <input type="number" name="s_squantity" class="form-control" id="exampleInputPassword1">
+            </div>
+
+
+
+            <button type="submit" class="btn btn-primary">Add Stock</button>
+        </form>
+    </div>
+
+
+    <div>
+        <table id="example" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product ID</th>
+                    <th>Stock Quantity</th>
+                    <th>Created At</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in stock_data %}
+                <tr>
+                    <td>{{ i[0] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{ i[2] }}</td>
+                    <td>{{ i[3] }}</td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
 {% endblock %}

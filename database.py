@@ -26,19 +26,19 @@ def insert_products(values):
 product1=('phone',15000,20000)
 product2=('shoes',1000,2000)
 
-# insert_products(product1)
-# insert_products(product2)
+insert_products(product1)
+insert_products(product2)
 products_data1=get_products()
 print(products_data1)
 
-def insert_products2(values):
-    cur.execute("insert into products(name,buying_price,selling_price)values(%s,%s,%s)",values)
-    conn.commit()
+# def insert_products2(values):
+#     cur.execute("insert into products(name,buying_price,selling_price)values(%s,%s,%s)",values)
+#     conn.commit()
 
-product3=('laptop',48000,55000)
-insert_products2(product3)
-products_data2=get_products()
-print(products_data2)
+# product3=('laptop',48000,55000)
+# insert_products2(product3)
+# products_data2=get_products()
+# print(products_data2)
 
 def get_stock():
     cur.execute('select * from stock')
@@ -46,13 +46,29 @@ def get_stock():
     return stock_data
 
 def insert_stock(values):
-    cur.execute("insert into products(pid,stock_quantity)values(%s,%s)",values)
+    cur.execute("insert into stock(pid,stock_quantity)values(%s,%s)",values)
     conn.commit()
-    
+
+stock1=(1,500)
+stock2=(2,600)
+insert_stock(stock1)
+insert_stock(stock2)
+stock_data1=get_stock()
+print(stock_data1)
+
 
 def insert_sales(values):
-    cur.execute("insert into products(pid,quantity)values(%s,%s)",values)
+    cur.execute("insert into sales(pid,quantity)values(%s,%s)",values)
     conn.commit()
+
+sale1=(1,20)
+sale2=(2,50)
+insert_sales(sale1)
+insert_sales(sale2)
+sale_data1=get_sales()
+print(sale_data1)
+
+
 
 def sales_per_day():
     cur.execute("""
