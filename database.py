@@ -26,8 +26,8 @@ def insert_products(values):
 product1=('phone',15000,20000)
 product2=('shoes',1000,2000)
 
-insert_products(product1)
-insert_products(product2)
+# insert_products(product1)
+# insert_products(product2)
 products_data1=get_products()
 print(products_data1)
 
@@ -51,8 +51,8 @@ def insert_stock(values):
 
 stock1=(1,500)
 stock2=(2,600)
-insert_stock(stock1)
-insert_stock(stock2)
+# insert_stock(stock1)
+# insert_stock(stock2)
 stock_data1=get_stock()
 print(stock_data1)
 
@@ -63,8 +63,8 @@ def insert_sales(values):
 
 sale1=(1,20)
 sale2=(2,50)
-insert_sales(sale1)
-insert_sales(sale2)
+# insert_sales(sale1)
+# insert_sales(sale2)
 sale_data1=get_sales()
 print(sale_data1)
 
@@ -74,7 +74,7 @@ def sales_per_day():
     cur.execute("""
                 SELECT created_at::date AS sale_date, SUM(sales.quantity* products.selling_price) AS total_sales_per_day FROM
                  sales JOIN products ON sales.pid = products.id GROUP 
-                BY 1 ORDER BY 1 DESC; GROUP BY 1 ORDER BY 1 DESC;
+                BY 1 ORDER BY 1 DESC;
     """  )
     conn.commit()
     sales_daily=cur.fetchall()
@@ -111,7 +111,23 @@ def profit_per_product():
     product_profit=cur.fetchall()
     return product_profit
 
+def check_available_stock(pid):
+    cur.execute("select sum(stock.stock_quantity) from stock where pid = %s",(pid,))
+    total_stock=cur.fetchone()[0] or 0
 
+    cur.execute("select sum(sales.quantity) from sales where pid= %s",(pid,))
+    total_sold=cur.fetchone()[0] or 0
+
+    return total_stock - total_sold
+
+def check_user_exists(email):
+    cur.execute("select * from users where email = %s",(email,))
+    user=cur.fetchone()
+    return user
+
+def create_user(user_details):
+    cur.execute("insert into users(full_name,email,phone_number,password)values(%s,%s,%s,%s)",user_details)
+    conn.commit()
 
 
 

@@ -3,7 +3,71 @@
 {% block content %}
 
 <div>
-    <p>This is Dashboard page</p>
+    <div>
+        <p>This is Dashboard page</p>
+    </div>
+    <div>
+        <div>
+            <canvas id="line-chart" width="800" height="450"></canvas>
+        </div>
+        <div>
+            <canvas id="bar-chart" width="800" height="450"></canvas>
+        </div>
+
+    </div>
 </div>
+<script>
+    new Chart(document.getElementById("line-chart"), {
+        type: 'line',
+        data: {
+            labels: {{ dates | safe }},
+        datasets: [{
+            data: {{ day_sales | safe }},
+        label: "Sales per Day",
+        borderColor: "#3e95cd",
+        fill: false
+      }, {
+            data: {{ day_profit | safe }},
+        label: "Profit per Day",
+        borderColor: "#8e5ea2",
+        fill: false
+      }
+    ]
+    },
+        options: {
+        title: {
+            display: true,
+            text: 'Sales and Profit per Day'
+        }
+    }
+  });
+
+
+    new Chart(document.getElementById("bar-chart"), {
+        type: 'bar',
+        data: {
+            labels: {{ product_name | safe }},
+        datasets: [
+        {
+            label: "Sales per Product",
+            backgroundColor: "#3e95cd",
+            data: {{ prod_sales | safe }}
+        }, {
+            label: "Profit per Product",
+            backgroundColor: "#8e5ea2",
+            data: {{ prod_profit | safe }}
+        }
+    ]
+    },
+        options: {
+        title: {
+            display: true,
+            text: 'Sales and Profit per Product(Ksh.)'
+        }
+    }
+});
+
+
+</script>
 
 {% endblock %}
